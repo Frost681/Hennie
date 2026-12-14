@@ -495,12 +495,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
         if (candlesBlown) {
             wishStatus.textContent = "Yayyy! Điều ước tuổi 18 của cậu nhất định sẽ thành sự thật ✨🎉";
-            blowBtn.textContent = "🕯️ Thắp lại nến";
+            blowBtn.textContent = "Thắp lại nến";
             fireSalvo(6);
             launchConfetti(55);
         } else {
             wishStatus.textContent = "Nhắm mắt ước một điều thật đẹp rồi thổi nến nhé 🕯️";
-            blowBtn.textContent = "🌬️ Thổi nến tuổi 18";
+            blowBtn.textContent = "Thổi nến tuổi 18";
         }
     }
 
@@ -520,7 +520,7 @@ document.addEventListener("DOMContentLoaded", () => {
         stopFireworksEngine();
         partyScene.classList.add("hidden");
         mainContent.classList.remove("hidden");
-        showRpgDialogue("🚪 Cánh cửa trắng", "Bất cứ lúc nào muốn ngắm pháo hoa hay lật xem lại ảnh kỷ niệm, cứ mở cửa nhé!");
+        showRpgDialogue("Cánh cửa trắng", "Bất cứ lúc nào muốn ngắm pháo hoa hay lật xem lại ảnh kỷ niệm, cứ mở cửa nhé!");
         tryPlayBgMusic();
     });
 
