@@ -1,191 +1,548 @@
-    window.onload = function () {
+document.addEventListener("DOMContentLoaded", () => {
     const loadingScreen = document.getElementById("loadingScreen");
     const mainContent = document.getElementById("mainContent");
+    const bgMusic = document.getElementById("bg-music");
+    const volumeControl = document.getElementById("volume");
+    const musicToggle = document.getElementById("musicToggle");
+
+    // Hotspots
+    const doorBtn = document.getElementById("doorBtn");
+    const computerBtn = document.getElementById("computerBtn");
+    const notebookBtn = document.getElementById("notebookBtn");
+    const catBtn = document.getElementById("catBtn");
+
+    // RPG box & tiến độ
+    const rpgSpeaker = document.getElementById("rpgSpeaker");
+    const rpgText = document.getElementById("rpgText");
+    const progressCount = document.getElementById("progressCount");
+    const giftBtn = document.getElementById("giftBtn");
+
+    // Popup Sổ tay
     const popup = document.getElementById("popup");
+    const closePopupBtn = document.getElementById("closePopup");
     const popupImage = document.getElementById("popupImage");
     const popupText = document.getElementById("popupText");
     const popupAudioWrapper = document.getElementById("popupAudio");
-    const popupAudio = popupAudioWrapper.querySelector("audio");
-    const nextPageBtn = document.getElementById("nextBtn");
-    const volumeControl = document.getElementById("volume");
-    const rainScene = document.getElementById("rainScene");
+    const popupAudio = document.getElementById("popupMusic");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const pageIndicator = document.getElementById("pageIndicator");
+
+    // Popup ảnh phóng to & Quà tuổi 18 & Cảnh mưa
+    const imageOverlay = document.getElementById("imageOverlay");
+    const enlargedImage = document.getElementById("enlargedImage");
+    const closeOverlayBtn = document.getElementById("closeOverlay");
+    const birthdayModal = document.getElementById("birthdayModal");
+    const closeBirthdayBtn = document.getElementById("closeBirthday");
+    const replayConfettiBtn = document.getElementById("replayConfettiBtn");
+    const partyScene = document.getElementById("partyScene");
+    const fireworksCanvas = document.getElementById("fireworksCanvas");
+    const polaroidGrid = document.getElementById("polaroidGrid");
+    const cakeWrapper = document.getElementById("cakeWrapper");
+    const blowBtn = document.getElementById("blowBtn");
+    const wishStatus = document.getElementById("wishStatus");
     const backBtn = document.getElementById("backBtn");
-    const bgMusic = document.getElementById("bg-music");
 
-    let currentPage = 0;
-    let musicStarted = false;
-    let rainCreated = false;
-    let typingTimeouts = [];
-
+    // ===== DỮ LIỆU NỘI DUNG (bạn thoải mái thêm trang sổ tay / câu thoại ở đây) =====
     const notebookPages = [
-      { text: "Thế giới rộng lớn vậy mà tớ với cậu vẫn tìm được nhau... ", audio: "music/001 Title.mp3" },
-      { text: "Tớ hông biết khi cậu vào được đây là cậu đang thế nào nhưng mà ngay tại đây tớ sẽ chỉ tập trung về cậu thôi nên đây sẽ giống như là một nơi để tớ bày tỏ các suy nghĩ của tớ về cậu á. Mà trước khi vào, tớ muốn nhắn gửi đến cậu rằng cuộc sống được tạo nên từ những lời tạm biệt, nếu có gặp gỡ thì sẽ có chia ly, đối với tớ gặp nhau ắt có duyên và nếu lựa chọn rời đi thì có nghĩa là đã hết duyên rồi nhưng hông vì vậy mà tớ sẽ rời xa cậu, tớ sẽ bên cạnh cậu khi cậu cần dù trong bất kì hình dạng nào, khi cậu có chuyện gì tớ sẽ đến và ôm lấy cậu như cậu đã làm với tớ và dù thế nào chúng ta vẫn chỉ là con người yếu ớt có thể sống nay chết mai nhưng như vậy sẽ làm cho chúng ta quý trọng mạng sống hơn, dù chúng ta có nhiều khuyết điểm hay mọi việc hông suôn sẻ nhưng bên cạnh đó còn có ưu điểm mà chúng ta thường hông quan tâm đến và vì mọi chuyện hông suôn sẻ nên mới có ta của ngày hôm nay, dù là chỉ vì vài lời nói mà có thể khiến tinh thần của chúng ta rớt xuống tận hố sâu nhưng vì vậy mà cậu có thể biết rằng lời nói có sức sát thương rất cao, dù đôi lúc ta vô tình làm tổn thương ai đó mà chúng ta hông biết nhưng sâu xa trong đó vẫn có tình thương của chúng ta, dù là con người rất tệ nhưng mà như vậy mới là con người, như vậy mới là chúng ta, và vì đã trải qua nhiều chuyện mới có chúng ta, mới có Kim của ngày hôm nay á và tớ muốn cảm ơn Kim vì cậu đã tồn tại và sống đến bây giờ, nếu cậu cảm thấy cuộc sống vô nghĩa thì mong cậu sẽ nhớ đến tớ vì cậu đã cứu rỗi tớ á, nên là đừng suy nghĩ quá nhiều nhé:3. ", audio:"music/Datto Music.mp3" },
-      { text: "Vào chuyện chính thôi nhỉ:33. Tớ là kẻ chẳng ra gì nhưng mà chỉ cần nghĩ đến cậu, tớ lại thấy ngày mai sẽ trở nên tuyệt vời, thực sự cậu đã cứu rỗi cuộc đời và con tim của tớ á vì cậu là người duy nhất tớ từng được cảm nhận được hơi ấm của con người và cũng là người đầu tiên chịu ngồi lắng nghe tớ nói, cậu là người đã làm cho cuộc đời tớ có ý nghĩa hơn và chính vì vậy mà tớ luôn muốn có thể giúp cậu khi có thể nhưng mà bên cạnh đó tớ nghĩ là tớ là vật cản nên tớ luôn muốn rời đi trong im lặng để hông còn làm phiền cậu nữa, nhưng mà mỗi khi nhìn thấy cậu phiền lòng chuyện gì thì tớ lại hông thể mặc kệ được, vì những lúc đấy tớ nghĩ không có ai để sẻ chia hẳn phải cô đơn lắm, nỗi cô đơn của cậu, sự vắng vẻ quanh tớ, dù không thể làm nó biến mất nhưng chẳng phải ta có thể cùng nhau sẻ chia sao:3. Thật ra thì tớ muốn cậu hạnh phúc, tớ muốn cậu có thể chia sẻ với ai đó những điều cậu yêu thương, những điều mà cậu luôn kìm nén trong tim. Không quan trọng đó là ai, dù đó là bất kì ai chỉ cần ở bên cậu và làm cậu hạnh phúc. Như vậy là đủ... ", audio: "music/Datto Music2.mp3" },
-      { text: "Dạo đây tớ có dọn phòng và xem lại những thứ cậu đã tặng cho tớ thì thật sự tớ vui lắm, cuộc đời tớ thật sự may mắn vì đã gặp cậu và được làm người có thể lắng nghe các muộn phiền của cậu đồng thời là người được cậu lắng nghe các câu chuyện của tớ, cho dù sau này ta không còn là bạn của nhau, dù sau này không còn liên lạc và đi các con đường khác nhau thì tớ mong là cậu sẽ luôn hạnh phúc trên con đường cậu đã chọn á. ", audio: "music/OMORI OST-010.mp3" },
-      { text: "Đến đây là hết những gì tớ muốn chia sẻ với cậu rồi:3. Lời cuối cùng tớ muốn nói là chúc cậu ngày càng hạnh phúc nha, nụ cười của cậu đẹp lắm á, nó đủ sức để cứu rỗi một con người á:33. Nếu cậu buồn thì cậu cứ khóc cho đã đi rồi sau đó hãy đứng lên và bước tiếp nhé. Thiên thần của tớ.:3 ", audio: "music/Hoàng Hôn Chiều Hạ.mp3"}
+        {
+            text: "Thế giới rộng lớn vậy mà tớ với cậu vẫn tìm được nhau...",
+            audio: "music/001 Title.mp3"
+            // image: "image/ten-anh.jpg"  <-- bỏ comment nếu muốn thêm ảnh cho trang này
+        },
+        {
+            text: "Chúc mừng sinh nhật 18 tuổi nhé! Mong hành trình mới của cậu sẽ tràn ngập những ngày thảnh thơi, bình yên và thật nhiều niềm vui nhỏ xíu như thế này."
+        }
     ];
 
-    function clearTypingEffect() {
-      typingTimeouts.forEach(t => clearTimeout(t));
-      typingTimeouts = [];
-    }
+    const computerQuotes = [
+        "Nếu tớ có thể trở thành ngôi sao thì tớ có thể dõi theo cậu từ trên trời cao...",
+        "Nếu có lỗi xảy ra mong cậu hãy bỏ qua :')",
+        "Tớ mong cậu có thể sống thật hạnh phúc ở tuổi 18 này...",
+        "Wow wow, vậy là 18 tuổi rồi ha:P"
+    ];
 
-    function typeTextEffect(element, text, speed = 40) {
-      clearTypingEffect();
-      element.innerHTML = '';
-      let index = 0;
-      function typeChar() {
-        if (index < text.length) {
-          const char = text.charAt(index);
-          if (char === '<') {
-            const close = text.indexOf('>', index);
-            element.innerHTML += text.slice(index, close + 1);
-            index = close + 1;
-          } else {
-            element.innerHTML += char;
-            index++;
-          }
-          typingTimeouts.push(setTimeout(typeChar, speed));
+    const catQuotes = [
+        "Meo~ (Muốn ta chúc sinh nhật à, Meo?)",
+        "Meo...  (Sinh nhật vui vẻ nhé, Meo~)",
+        "Gừ... meo~ (Bấm thử những thứ khác đi đừng chọc ta nữa, Meo!!!)"
+    ];
+    const polaroidMemories = [
+        {
+            image: "image/kyniem1.jpg",
+            caption: "Khoảnh khắc đáng nhớ ✨",
+            note: "Cảm ơn cậu vì đã luôn mang lại nguồn năng lượng tích cực như thế này!"
+        },
+        {
+            image: "image/kyniem2.jpg",
+            caption: "Nụ cười tuổi 18 🌸",
+            note: "Mong nụ cười này sẽ luôn ở lại với cậu thật lâu trên chặng đường sắp tới."
+        },
+        {
+            image: "image/kyniem3.jpg",
+            caption: "Một ngày thật vui ☁️",
+            note: "Dù sau này bận rộn đến đâu, nhớ dành cho bản thân những ngày thật thảnh thơi nhé."
+        },
+        {
+            image: "image/kyniem4.jpg",
+            caption: "Chúc mừng 18+ 🎂",
+            note: "Chính thức 18 tuổi rồi! Chúc cậu mạnh mẽ, rực rỡ và luôn gặp những người thật tử tế."
         }
-      }
-      typeChar();
+    ];
+
+    // ===== TRẠNG THÁI =====
+    let currentPage = 0;
+    let isMutedByUser = false;
+    let birthdayUnlocked = false;
+    let computerIndex = -1;
+    let catIndex = -1;
+    let rpgTimer = null;
+    let notebookTimer = null;
+    const discoveredItems = new Set();
+
+    bgMusic.volume = parseFloat(volumeControl.value);
+    popupAudio.volume = parseFloat(volumeControl.value);
+
+    // ===== HIỆU ỨNG NỀN SAO PIXEL =====
+    function initStarfield() {
+        const canvas = document.getElementById("starfield");
+        const ctx = canvas.getContext("2d");
+        let stars = [];
+
+        function resize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            const count = Math.min(75, Math.floor((canvas.width * canvas.height) / 14000));
+            stars = Array.from({ length: count }, () => ({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                size: Math.random() < 0.7 ? 2 : 3,
+                speedY: 0.08 + Math.random() * 0.2,
+                alpha: Math.random(),
+                delta: (Math.random() * 0.012 + 0.004) * (Math.random() < 0.5 ? 1 : -1),
+                pink: Math.random() < 0.25
+            }));
+        }
+
+        function draw() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (const s of stars) {
+                s.y -= s.speedY;
+                if (s.y < -4) {
+                    s.y = canvas.height + 4;
+                    s.x = Math.random() * canvas.width;
+                }
+                s.alpha += s.delta;
+                if (s.alpha <= 0.15 || s.alpha >= 0.9) s.delta *= -1;
+
+                ctx.fillStyle = s.pink
+                    ? `rgba(255, 164, 199, ${s.alpha})`
+                    : `rgba(255, 255, 255, ${s.alpha * 0.75})`;
+                ctx.fillRect(Math.round(s.x), Math.round(s.y), s.size, s.size);
+            }
+            requestAnimationFrame(draw);
+        }
+
+        window.addEventListener("resize", resize);
+        resize();
+        draw();
+    }
+    initStarfield();
+
+    // ===== NHẠC NỀN (tự mở khóa khi chạm lần đầu trên Mobile/PC) =====
+    function tryPlayBgMusic() {
+        if (isMutedByUser || !popup.classList.contains("hidden")) return;
+        bgMusic.play()
+            .then(() => { musicToggle.textContent = "🔊"; })
+            .catch(() => { musicToggle.textContent = "🔇"; });
     }
 
-    function displayNotebookPage(pageIndex) {
-      const page = notebookPages[pageIndex];
-      if (page.image) popupImage.src = page.image;
-      else popupImage.src = "";
+    document.addEventListener("pointerdown", () => {
+        if (bgMusic.paused && !isMutedByUser && popup.classList.contains("hidden")) {
+            tryPlayBgMusic();
+        }
+    }, { once: true });
 
-      if (page.text) typeTextEffect(popupText, page.text);
-      else popupText.innerHTML = "";
-
-      if (page.audio) {
-        popupAudio.src = page.audio;
-        popupAudio.play();
-      } else {
-        popupAudio.pause();
-        popupAudio.removeAttribute("src");
-      }
-
-      bgMusic.pause();
-      musicStarted = false;
-    }
-
-    function openPopup() {
-      currentPage = 0;
-      displayNotebookPage(currentPage);
-      popup.classList.remove("hidden", "fade-out");
-      popup.style.opacity = "1";
-    }
-
-    function closePopup() {
-      popup.classList.add("hidden");
-      clearTypingEffect();
-      popupAudio.pause();
-      popupAudio.currentTime = 0;
-      if (!musicStarted) {
-        bgMusic.play();
-        musicStarted = true;
-      }
-    }
-
-    nextPageBtn.addEventListener("click", () => {
-      if (currentPage < notebookPages.length - 1) {
-        currentPage++;
-        displayNotebookPage(currentPage);
-      }
-    });
-
-    popup.addEventListener("click", (event) => {
-      if (event.target === popup) closePopup();
-    });
-
-    popupAudio.addEventListener("ended", () => {
-      if (!musicStarted) {
-        bgMusic.play();
-        musicStarted = true;
-      }
-    });
-
-    popupImage.addEventListener("click", () => {
-      popupImage.classList.toggle("zoomed");
+    musicToggle.addEventListener("click", () => {
+        if (bgMusic.paused) {
+            isMutedByUser = false;
+            tryPlayBgMusic();
+        } else {
+            isMutedByUser = true;
+            bgMusic.pause();
+            musicToggle.textContent = "🔇";
+        }
     });
 
     volumeControl.addEventListener("input", () => {
-      const volume = parseFloat(volumeControl.value);
-      bgMusic.volume = volume;
-      popupAudio.volume = volume;
+        const vol = parseFloat(volumeControl.value);
+        bgMusic.volume = vol;
+        popupAudio.volume = vol;
+        musicToggle.textContent = vol === 0 ? "🔇" : "🔊";
     });
 
-    function createRainDrops() {
-      for (let i = 0; i < 100; i++) {
-        const drop = document.createElement("div");
-        drop.className = "raindrop";
-        drop.style.left = Math.random() * 100 + "vw";
-        drop.style.animationDuration = 0.5 + Math.random() * 0.5 + "s";
-        rainScene.appendChild(drop);
-      }
-    }
-
-    function showRainScene() {
-      mainContent.classList.add("hidden");
-      rainScene.style.display = "block";
-      musicStarted = false;
-      if (!rainCreated) {
-        createRainDrops();
-        rainCreated = true;
-      }
-    }
-
-    function backToRoom() {
-      rainScene.style.display = "none";
-      mainContent.classList.remove("hidden");
-      bgMusic.play();
-      musicStarted = true;
-    }
-
-    document.querySelector(".notebookBtn")?.addEventListener("click", openPopup);
-    document.querySelector(".doorBtn")?.addEventListener("click", showRainScene);
-    backBtn.addEventListener("click", backToRoom);
-
-    setTimeout(() => {
-      loadingScreen.classList.add("hidden");
-      mainContent.classList.remove("hidden");
-      document.querySelector(".fade-in")?.classList.add("visible");
-      bgMusic.play();
-      musicStarted = true;
-    }, 2000);
-  };
-const computer = document.querySelector('.computer');
-const chatbox = document.getElementById('chatbox');
-
-// Các câu random
-const texts = [
-    "Nếu tớ có thể trở thành ngôi sao thì tớ có thể dõi theo cậu từ trên trời cao...",
-    "Nếu có lỗi xảy ra mong cậu hãy bỏ qua:')",
-    "Tớ mong cậu có thể sống hạnh phúc...",
-];
-
-let typingInterval; // để clear interval typing
-let index = 0;
-let selectedText = "";
-
-computer.addEventListener('mouseenter', () => {
-    chatbox.textContent = '';
-    index = 0;
-    // Random 1 câu
-    selectedText = texts[Math.floor(Math.random() * texts.length)];
-
-    typingInterval = setInterval(() => {
-        if (index < selectedText.length) {
-            chatbox.textContent += selectedText[index];
-            index++;
-        } else {
-            clearInterval(typingInterval);
+    // ===== HIỆU ỨNG GÕ CHỮ =====
+    function typeInto(element, text, speed, timerSetter, timerGetter) {
+        clearTimeout(timerGetter());
+        element.textContent = "";
+        let i = 0;
+        function step() {
+            if (i < text.length) {
+                element.textContent += text.charAt(i);
+                i++;
+                timerSetter(setTimeout(step, speed));
+            }
         }
-    }, 50); // tốc độ gõ chữ (ms)
-});
+        step();
+    }
 
-computer.addEventListener('mouseleave', () => {
-    clearInterval(typingInterval);
+    function showRpgDialogue(speaker, message) {
+        rpgSpeaker.textContent = speaker;
+        typeInto(rpgText, message, 32, (t) => { rpgTimer = t; }, () => rpgTimer);
+    }
+
+    // ===== TIẾN ĐỘ KHÁM PHÁ & QUÀ TUỔI 18 =====
+    function markDiscovered(itemName, btnEl) {
+        if (!discoveredItems.has(itemName)) {
+            discoveredItems.add(itemName);
+            btnEl.classList.add("discovered");
+            progressCount.textContent = `${discoveredItems.size}/4`;
+
+            if (discoveredItems.size === 4 && !birthdayUnlocked) {
+                birthdayUnlocked = true;
+                giftBtn.classList.remove("hidden");
+                launchConfetti(45);
+            }
+        }
+    }
+
+    function launchConfetti(amount = 65) {
+        const colors = ["#ff7eb9", "#ffa4c7", "#ffffff", "#ffe066", "#a0e7e5"];
+        for (let i = 0; i < amount; i++) {
+            const piece = document.createElement("div");
+            piece.className = "confetti-piece";
+            piece.style.left = `${Math.random() * 100}vw`;
+            piece.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+            piece.style.animationDuration = `${2.2 + Math.random() * 2}s`;
+            piece.style.animationDelay = `${Math.random() * 0.4}s`;
+            document.body.appendChild(piece);
+            piece.addEventListener("animationend", () => piece.remove());
+        }
+    }
+
+    // ===== SỰ KIỆN 4 MÓN ĐỒ =====
+    // 1. Máy tính (hỗ trợ cả click PC lẫn chạm Mobile)
+    computerBtn.addEventListener("click", () => {
+        markDiscovered("computer", computerBtn);
+        computerIndex = (computerIndex + 1) % computerQuotes.length;
+        showRpgDialogue("Máy tính cũ", computerQuotes[computerIndex]);
+    });
+
+    // 2. Bé mèo đen
+    catBtn.addEventListener("click", () => {
+        markDiscovered("cat", catBtn);
+        catIndex = (catIndex + 1) % catQuotes.length;
+        showRpgDialogue("Mèo đen", catQuotes[catIndex]);
+
+        const heart = document.createElement("span");
+        heart.className = "floating-heart";
+        heart.textContent = "💗";
+        catBtn.appendChild(heart);
+        setTimeout(() => heart.remove(), 1000);
+    });
+
+    // 3. Sổ tay
+    function displayNotebookPage(index) {
+        const page = notebookPages[index];
+
+        if (page.image) {
+            popupImage.src = page.image;
+            popupImage.classList.remove("hidden");
+        } else {
+            popupImage.src = "";
+            popupImage.classList.add("hidden");
+        }
+
+        typeInto(popupText, page.text || "", 34, (t) => { notebookTimer = t; }, () => notebookTimer);
+
+        if (page.audio) {
+            popupAudioWrapper.classList.remove("hidden");
+            if (popupAudio.getAttribute("src") !== page.audio) {
+                popupAudio.src = page.audio;
+            }
+            bgMusic.pause();
+            popupAudio.play().catch(() => {});
+        } else {
+            popupAudio.pause();
+            popupAudio.removeAttribute("src");
+            popupAudioWrapper.classList.add("hidden");
+        }
+
+        pageIndicator.textContent = `${index + 1} / ${notebookPages.length}`;
+        prevBtn.disabled = index === 0;
+        nextBtn.disabled = index === notebookPages.length - 1;
+    }
+
+    function openPopup() {
+        markDiscovered("notebook", notebookBtn);
+        currentPage = 0;
+        popup.classList.remove("hidden");
+        displayNotebookPage(currentPage);
+    }
+
+    function closePopup() {
+        popup.classList.add("hidden");
+        clearTimeout(notebookTimer);
+        popupAudio.pause();
+        popupAudio.currentTime = 0;
+        tryPlayBgMusic();
+    }
+
+    notebookBtn.addEventListener("click", openPopup);
+    closePopupBtn.addEventListener("click", closePopup);
+    popup.addEventListener("click", (e) => {
+        if (e.target === popup) closePopup();
+    });
+
+    prevBtn.addEventListener("click", () => {
+        if (currentPage > 0) {
+            currentPage--;
+            displayNotebookPage(currentPage);
+        }
+    });
+
+    nextBtn.addEventListener("click", () => {
+        if (currentPage < notebookPages.length - 1) {
+            currentPage++;
+            displayNotebookPage(currentPage);
+        }
+    });
+
+    popupAudio.addEventListener("ended", () => {
+        tryPlayBgMusic();
+    });
+
+    // Phóng to ảnh trong sổ tay
+    popupImage.addEventListener("click", () => {
+        if (!popupImage.src) return;
+        enlargedImage.src = popupImage.src;
+        imageOverlay.classList.remove("hidden");
+    });
+
+    function closeImageOverlay() {
+        imageOverlay.classList.add("hidden");
+    }
+    closeOverlayBtn.addEventListener("click", closeImageOverlay);
+    imageOverlay.addEventListener("click", (e) => {
+        if (e.target === imageOverlay) closeImageOverlay();
+    });
+
+    // 4. Cánh cửa trắng → Cảnh tiệc sinh nhật (Polaroid + Bánh kem 18 + Pháo hoa)
+    const tilts = ["-3.5deg", "2.5deg", "-2deg", "3deg"];
+    polaroidMemories.forEach((item, idx) => {
+        const slot = document.createElement("div");
+        slot.className = "polaroid-slot";
+        slot.style.setProperty("--tilt", tilts[idx % tilts.length]);
+
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "polaroid-card";
+        card.innerHTML = `
+            <div class="polaroid-inner">
+                <div class="polaroid-front">
+                    <div class="polaroid-photo-wrap">
+                        <img src="${item.image}" alt="${item.caption}">
+                    </div>
+                    <div class="polaroid-caption">${item.caption}</div>
+                </div>
+                <div class="polaroid-back">
+                    <span class="polaroid-back-title">✦ Kỷ niệm #${idx + 1} ✦</span>
+                    <p class="polaroid-back-note">${item.note}</p>
+                </div>
+            </div>
+        `;
+
+        // Nếu chưa kịp thêm file ảnh thật, hiện biểu tượng dễ thương thay vì lỗi ảnh
+        const imgEl = card.querySelector("img");
+        imgEl.addEventListener("error", () => {
+            imgEl.parentElement.innerHTML = `<span class="polaroid-fallback">📸</span>`;
+        });
+
+        card.addEventListener("click", () => {
+            card.classList.toggle("flipped");
+        });
+
+        slot.appendChild(card);
+        polaroidGrid.appendChild(slot);
+    });
+
+    // Hệ thống pháo hoa pixel trên Canvas (chỉ chạy khi đang mở cảnh tiệc)
+    const fwCtx = fireworksCanvas.getContext("2d");
+    let fwAnimId = null;
+    let rockets = [];
+    let sparks = [];
+    const fwColors = ["#ff7eb9", "#ffe066", "#a0e7e5", "#ffd6a5", "#caffbf", "#bdb2ff", "#ffffff"];
+
+    function resizeFireworks() {
+        fireworksCanvas.width = window.innerWidth;
+        fireworksCanvas.height = window.innerHeight;
+    }
+
+    function launchFirework(targetX, targetY) {
+        const startX = targetX + (Math.random() - 0.5) * 80;
+        rockets.push({
+            x: startX,
+            y: fireworksCanvas.height,
+            tx: targetX,
+            ty: targetY,
+            color: fwColors[Math.floor(Math.random() * fwColors.length)]
+        });
+    }
+
+    function explodeAt(x, y, color) {
+        const count = window.innerWidth < 600 ? 28 : 42;
+        for (let i = 0; i < count; i++) {
+            const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.25;
+            const speed = 1.6 + Math.random() * 3.8;
+            sparks.push({
+                x, y,
+                vx: Math.cos(angle) * speed,
+                vy: Math.sin(angle) * speed,
+                alpha: 1,
+                decay: 0.014 + Math.random() * 0.015,
+                size: Math.random() < 0.6 ? 3 : 4,
+                color: Math.random() < 0.3 ? "#ffffff" : color
+            });
+        }
+    }
+
+    function fireSalvo(times = 5) {
+        for (let i = 0; i < times; i++) {
+            setTimeout(() => {
+                if (partyScene.classList.contains("hidden")) return;
+                const x = fireworksCanvas.width * (0.15 + Math.random() * 0.7);
+                const y = fireworksCanvas.height * (0.14 + Math.random() * 0.36);
+                launchFirework(x, y);
+            }, i * 240);
+        }
+    }
+
+    function animateFireworks() {
+        fwCtx.clearRect(0, 0, fireworksCanvas.width, fireworksCanvas.height);
+
+        for (let i = rockets.length - 1; i >= 0; i--) {
+            const r = rockets[i];
+            r.x += (r.tx - r.x) * 0.12;
+            r.y += (r.ty - r.y) * 0.12;
+            fwCtx.fillStyle = r.color;
+            fwCtx.fillRect(Math.round(r.x), Math.round(r.y), 3, 7);
+
+            if (Math.hypot(r.tx - r.x, r.ty - r.y) < 12) {
+                explodeAt(r.tx, r.ty, r.color);
+                rockets.splice(i, 1);
+            }
+        }
+
+        for (let i = sparks.length - 1; i >= 0; i--) {
+            const s = sparks[i];
+            s.x += s.vx;
+            s.y += s.vy;
+            s.vy += 0.055; // trọng lực rơi nhẹ
+            s.vx *= 0.985;
+            s.alpha -= s.decay;
+
+            if (s.alpha <= 0) {
+                sparks.splice(i, 1);
+            } else {
+                fwCtx.globalAlpha = s.alpha;
+                fwCtx.fillStyle = s.color;
+                fwCtx.fillRect(Math.round(s.x), Math.round(s.y), s.size, s.size);
+            }
+        }
+        fwCtx.globalAlpha = 1;
+        fwAnimId = requestAnimationFrame(animateFireworks);
+    }
+
+    function startFireworksEngine() {
+        resizeFireworks();
+        window.addEventListener("resize", resizeFireworks);
+        if (!fwAnimId) animateFireworks();
+        fireSalvo(3);
+    }
+
+    function stopFireworksEngine() {
+        window.removeEventListener("resize", resizeFireworks);
+        if (fwAnimId) {
+            cancelAnimationFrame(fwAnimId);
+            fwAnimId = null;
+        }
+        rockets = [];
+        sparks = [];
+        fwCtx.clearRect(0, 0, fireworksCanvas.width, fireworksCanvas.height);
+    }
+
+    // Chạm vào bầu trời để bắn pháo hoa ngay tại vị trí bấm
+    partyScene.addEventListener("click", (e) => {
+        if (e.target.closest("button, .polaroid-card, .cake-wrapper")) return;
+        launchFirework(e.clientX, e.clientY);
+    });
+
+    // Tương tác thổi nến bánh kem tuổi 18
+    let candlesBlown = false;
+    function toggleCandles() {
+        candlesBlown = !candlesBlown;
+        cakeWrapper.classList.toggle("blown", candlesBlown);
+
+        if (candlesBlown) {
+            wishStatus.textContent = "Yayyy! Điều ước tuổi 18 của cậu nhất định sẽ thành sự thật ✨🎉";
+            blowBtn.textContent = "🕯️ Thắp lại nến";
+            fireSalvo(6);
+            launchConfetti(55);
+        } else {
+            wishStatus.textContent = "Nhắm mắt ước một điều thật đẹp rồi thổi nến nhé 🕯️";
+            blowBtn.textContent = "🌬️ Thổi nến tuổi 18";
+        }
+    }
+
+    blowBtn.addEventListener("click", toggleCandles);
+    cakeWrapper.addEventListener("click", toggleCandles);
+
+    // Mở & đóng cảnh tiệc sinh nhật
+    doorBtn.addEventListener("click", () => {
+        markDiscovered("door", doorBtn);
+        mainContent.classList.add("hidden");
+        partyScene.classList.remove("hidden");
+        partyScene.scrollTop = 0;
+        startFireworksEngine();
+    });
+
+    backBtn.addEventListener("click", () => {
+        stopFireworksEngine();
+        partyScene.classList.add("hidden");
+        mainContent.classList.remove("hidden");
+        showRpgDialogue("🚪 Cánh cửa trắng", "Bất cứ lúc nào muốn ngắm pháo hoa hay lật xem lại ảnh kỷ niệm, cứ mở cửa nhé!");
+        tryPlayBgMusic();
+    });
+
+    // Thiệp quà sinh nhật tuổi 18
+    giftBtn.addEventListener("click", () => {
+        birthdayModal.classList.remove("hidden");
+        launchConfetti(80);
+    });
+
+    closeBirthdayBtn.addEventListener("click", () => birthdayModal.classList.add("hidden"));
+    birthdayModal.addEventListener("click", (e) => {
+        if (e.target === birthdayModal) birthdayModal.classList.add("hidden");
+    });
+    replayConfettiBtn.addEventListener("click", () => launchConfetti(80));
+
+    // ===== TẮT MÀN HÌNH LOADING =====
+    setTimeout(() => {
+        loadingScreen.classList.add("fade-hidden");
+        mainContent.classList.remove("hidden");
+        requestAnimationFrame(() => {
+            document.querySelector(".fade-in")?.classList.add("visible");
+        });
+        tryPlayBgMusic();
+    }, 1600);
 });

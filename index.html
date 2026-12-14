@@ -3,70 +3,188 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hennie</title>
+    <title>Chúc mừng tuổi 18 — Hennie</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="Hennie.css">
 </head>
 <body>
+    <!-- Nền sao pixel lấp khoảng trống -->
+    <canvas id="starfield" class="starfield" aria-hidden="true"></canvas>
+
+    <!-- Màn hình chờ -->
     <div class="loading-screen" id="loadingScreen">
         <div class="loading-spinner">
             <div></div><div></div><div></div>
             <div></div><div></div><div></div>
             <div></div><div></div><div></div>
-        </div>        
+        </div>
+        <p class="loading-label">Đang mở cánh cửa tuổi 18...</p>
     </div>
-    
 
+    <!-- Nhạc nền -->
     <audio id="bg-music" loop>
         <source src="music/Ngày Thảnh Thơi (Lyric Video) ｜ R.list ｜ TRONG IM Ở LẶNG.mp3" type="audio/mpeg">
         Trình duyệt này không hỗ trợ phát nhạc á cậu ơi:'3.
     </audio>
 
-    <div class="content hidden" id="mainContent">
-        <h1 class="fade-in">Chào mừng cậu đã đến với "nhà" của tớ:3!</h1>
-        <div class="room-container">
-            <img src="image/phong.gif" alt="Căn phòng" class="room-image">
-            <div class="computer-container">
-              <div class="computer"></div>
-              <div class="chatbox" id="chatbox"> 
-              </div>
-          </div>
-            <div class="notebookBtn" onclick="openPopup()" aria-label="Sổ tay"></div>
-            <div class="doorBtn" onclick="showRainScene()" aria-label="Cửa ra ngoài trời mưa"></div>
+    <!-- Thanh điều khiển trên cùng -->
+    <header class="top-hud">
+        <div class="progress-badge" id="progressBadge">
+            <span class="badge-dot"></span>
+            <span>Bí mật đã mở: <strong id="progressCount">0/4</strong></span>
         </div>
-    </div>
 
+        <div class="volume-control">
+            <button type="button" id="musicToggle" class="music-toggle" aria-label="Bật/tắt nhạc">🔊</button>
+            <input type="range" id="volume" min="0" max="1" step="0.05" value="0.8" aria-label="Âm lượng">
+        </div>
+    </header>
 
-    <div class="volume-control">
-        <label for="volume">🔊</label>
-        <input type="range" id="volume" min="0" max="1" step="0.1" value="1">
-    </div>
+    <!-- Nội dung chính -->
+    <main class="content hidden" id="mainContent">
+        <div class="title-wrap fade-in">
+            <span class="age-tag">✦ CHAPTER 18 ✦</span>
+            <h1>Chúc mừng sinh nhật tuổi của cậu nha>:0</h1>
+        </div>
 
-    <div id="popup" class="popup hidden" popoup-page="0">
-        <span class="close" id="closePopup" onclick="closePopup()"></span>
+        <!-- Khung phòng: muốn căn lại hitbox thì thêm class "debug-hitboxes" vào dòng dưới -->
+        <div class="room-stage" id="roomStage">
+            <div class="room-glow" aria-hidden="true"></div>
+            <img src="image/phong.gif" alt="Căn phòng kỷ niệm" class="room-image">
+
+            <!-- 4 vật thể tương tác khóa chặt theo % khung ảnh -->
+            <button type="button" class="hotspot doorBtn" id="doorBtn" data-item="door" aria-label="Cánh cửa trắng">
+                <span class="hotspot-hint">Cánh cửa</span>
+            </button>
+
+            <button type="button" class="hotspot computerBtn" id="computerBtn" data-item="computer" aria-label="Máy tính">
+                <span class="hotspot-hint">Máy tính</span>
+            </button>
+
+            <button type="button" class="hotspot notebookBtn" id="notebookBtn" data-item="notebook" aria-label="Sổ tay">
+                <span class="hotspot-hint">Sổ tay</span>
+            </button>
+
+            <button type="button" class="hotspot catBtn" id="catBtn" data-item="cat" aria-label="Mèo đen">
+                <span class="hotspot-hint">Mèo đen</span>
+            </button>
+        </div>
+
+        <!-- Hộp thoại phong cách RPG ở bên dưới -->
+        <section class="rpg-box" id="rpgBox" aria-live="polite">
+            <div class="rpg-header">
+                <span class="rpg-speaker" id="rpgSpeaker">★ Gợi ý</span>
+                <button type="button" id="giftBtn" class="gift-btn hidden"> Mở quà tuổi 18</button>
+            </div>
+            <p class="rpg-text" id="rpgText">Nhấn vào từng món đồ trong phòng để khám phá nhé... (Máy tính, Sổ tay, Mèo đen và Cánh cửa trắng)</p>
+        </section>
+    </main>
+
+    <!-- Popup Sổ tay -->
+    <div id="popup" class="popup hidden">
         <div class="popup-content" id="popupContent">
-            <img class="popup-img" id="popupImage" onclick="enlargeImage(this.src)" alt="">
-            <div class="popup-text" id="popupText">
-                <p>Chào cậu! Đây là một góc nhỏ để tớ lưu giữ những điều đáng yêu~</p>
+            <button type="button" class="close" id="closePopup" aria-label="Đóng sổ tay">×</button>
+            <div class="popup-header-label">✦ Sổ tay nhỏ ✦</div>
+
+            <div class="popup-body">
+                <img class="popup-img hidden" id="popupImage" alt="Ảnh kỷ niệm">
+                <div class="popup-text" id="popupText"></div>
             </div>
-            <div class="popup-audio" id="popupAudio">
-                <audio controls id="popupMusic">
-                    <source src="music/Hennie.m4a" type="audio/mp4">
-                </audio>
+
+            <div class="popup-audio hidden" id="popupAudio">
+                <audio controls id="popupMusic"></audio>
+            </div>
+
+            <div class="popup-nav">
+                <button type="button" id="prevBtn" class="nav-btn" aria-label="Trang trước">← Trước</button>
+                <span class="page-indicator" id="pageIndicator">1 / 1</span>
+                <button type="button" id="nextBtn" class="nav-btn" aria-label="Trang sau">Tiếp →</button>
             </div>
         </div>
-        <button id="nextBtn" class="next-btn" onclick="nextPopup()" aria-label="Next">
-            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="none" stroke="#444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right">
-                <path d="M5 12h14M12 5l7 7-7 7"/>
-            </svg>
-        </button>
-    </div>
-    <div class="rain-scene" id="rainScene">
-        <button id="backBtn" class="back-button" onclick="backToRoom()">Trở lại</button>
     </div>
 
+    <!-- Popup Quà sinh nhật tuổi 18 (mở khóa khi khám phá đủ 4/4) -->
+    <div id="birthdayModal" class="popup hidden">
+        <div class="birthday-card">
+            <button type="button" class="close birthday-close" id="closeBirthday" aria-label="Đóng">×</button>
+            <div class="birthday-cake">🎂</div>
+            <h2>Happy 18th Birthday!</h2>
+            <p class="birthday-msg" id="birthdayMsg">
+                Chào mừng cậu chính thức bước sang tuổi 18! Chúc cậu luôn rực rỡ, bình an,
+                giữ mãi nụ cười thật tươi và đi tới đâu cũng gặp những điều dịu dàng nhất nhé.
+                Cảm ơn vì đã xuất hiện và làm những ngày bình thường trở nên đáng nhớ hơn rất nhiều ✨
+            </p>
+            <button type="button" id="replayConfettiBtn" class="confetti-btn">🎉 Bắn pháo giấy thêm lần nữa</button>
+        </div>
+    </div>
+
+    <!-- Cảnh trời mưa ngoài cánh cửa -->
+    <!-- Cảnh tiệc sinh nhật ngoài cánh cửa (Đèn dây + Polaroid + Bánh kem 18 + Pháo hoa) -->
+    <div class="party-scene hidden" id="partyScene">
+        <canvas id="fireworksCanvas" class="fireworks-canvas" aria-hidden="true"></canvas>
+
+        <!-- Dây đèn Fairy Lights -->
+        <div class="fairy-lights" aria-hidden="true">
+            <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+            <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+            <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+            <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+        </div>
+
+        <div class="party-topbar">
+            <button type="button" id="backBtn" class="back-button">← Trở lại phòng</button>
+        </div>
+
+        <div class="party-inner">
+            <div class="party-header">
+                <span class="party-tag">✦ WELCOME TO 18 ✦</span>
+                <h2>Góc kỷ niệm & Điều ước tuổi 18</h2>
+                <p>Chạm vào từng tấm ảnh để lật mặt sau đọc lời nhắn nha</p>
+            </div>
+
+            <!-- Dàn ảnh Polaroid (tự động tạo từ mảng dữ liệu trong Hennie.js) -->
+            <div class="polaroid-grid" id="polaroidGrid"></div>
+
+            <!-- Bánh kem tuổi 18 thổi nến tương tác -->
+            <section class="cake-section">
+                <div class="cake-wrapper" id="cakeWrapper" role="button" tabindex="0" aria-label="Bánh kem tuổi 18">
+                    <div class="candles">
+                        <div class="candle">
+                            <span class="candle-num">1</span>
+                            <div class="wick"></div>
+                            <div class="flame"></div>
+                            <div class="smoke"></div>
+                        </div>
+                        <div class="candle">
+                            <span class="candle-num">8</span>
+                            <div class="wick"></div>
+                            <div class="flame"></div>
+                            <div class="smoke"></div>
+                        </div>
+                    </div>
+                    <div class="cake-top-layer">
+                        <div class="icing-drips">
+                            <span></span><span></span><span></span><span></span><span></span>
+                        </div>
+                    </div>
+                    <div class="cake-bottom-layer">
+                        <span class="cake-deco">✦ 18 ✦</span>
+                    </div>
+                    <div class="cake-plate"></div>
+                </div>
+
+                <p class="wish-status" id="wishStatus">Nhắm mắt ước một điều thật đẹp rồi thổi nến nhé</p>
+                <button type="button" id="blowBtn" class="blow-btn"> Thổi nến tuổi 18</button>
+            </section>
+        </div>
+    </div>
+
+    <!-- Phóng to ảnh -->
     <div id="imageOverlay" class="image-overlay hidden">
-        <span class="close-overlay" id="closeOverlay" onclick="closeOverlay()">×</span>
-        <img id="enlargedImage" class="enlarged-image" src="" alt="Phóng to">
+        <button type="button" class="close-overlay" id="closeOverlay" aria-label="Đóng ảnh">×</button>
+        <img id="enlargedImage" class="enlarged-image" src="" alt="Ảnh phóng to">
     </div>
 
     <script src="Hennie.js"></script>
