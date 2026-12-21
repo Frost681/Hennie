@@ -54,13 +54,13 @@ document.addEventListener("DOMContentLoaded", () => {
             text: "Bất ngờ phết nhờ=)) Không ngờ đã 4 năm rồi đấy hoặc 5 năm nhưng mà cũng khá bất ngờ khi mà mình làm bạn lâu như vậy."
         },
         {
-            text: "Thật sự thì lúc đầu t thấy khó làm bạn lắm vì nhiều lí do ấy, chắc m cũng hiểu nên là thật sự có lúc t cảm thấy hơi bị khó xử và định cắt đứt với m rồi..."
+            text: "Thật sự lúc đầu sau khi chia tay thì t thấy khó làm bạn với m lắm vì nhiều lí do ấy, chắc m cũng hiểu nên là thật sự có lúc t cảm thấy hơi bị khó xử và định cắt đứt với m rồi..."
         },
         {
             text: "Nhưng mà may là mình vẫn còn làm bạn=)). T vẫn nhớ hồi trước m có nói là muốn làm bạn với t đến năm 18 tuổi hay sao ấy, thật sự thì t cũng không nhớ lắm nên là t cũng cố gắng không tỏ ra quá xa cách với m."
         },
         {
-            text: "Thật sự thì việc m quay lại với Nguyên cũng không có gì quá to tát đâu, dù sao đó cũng là lựa chọn của m, câu chuyện của m thì t không có quyền gì xía vào hay nói gì cả nên là m không cần phải lo đâu, m sống hạnh phúc và vui vẻ với lựa chọn của m là được rồi<3."
+            text: "Và yes sir, mình đã làm được=)) t đã làm bạn với m đến năm 18 tuổi rồi và có thể lâu hơn nữa, t mong là lâu hơn nữa:v. Dù sao thì đến đây là kết thúc cho những gì mà t muốn nói rồi, sau đây là món quà của t dành tặng cho m"
         }
     ];
 
@@ -85,17 +85,17 @@ document.addEventListener("DOMContentLoaded", () => {
         {
             image: "image/Memories1.jpg",
             caption: "Let's goo Lớp 8/10 nè",
-            note: "Quả nghỉ hè dài vcl nhể=)))."
+            note: "Quả nghỉ hè huyền thoại vcl nhể=)))."
         },
         {
-            image: "image/kyniem3.jpg",
-            caption: "Một ngày thật vui ☁️",
-            note: "Dù sau này bận rộn đến đâu, nhớ dành cho bản thân những ngày thật thảnh thơi nhé."
+            image: "image/20-11.jpg",
+            caption: "20-11 cùng Lớp 9/10 brume brume ",
+            note: "Ngày Nhà Giáo Việt Nam nè:0 "
         },
         {
-            image: "image/kyniem4.jpg",
-            caption: "Chúc mừng 18+ 🎂",
-            note: "Chính thức 18 tuổi rồi! Chúc cậu mạnh mẽ, rực rỡ và luôn gặp những người thật tử tế."
+            image: "image/KyYeu.jpg",
+            caption: "Wow wow wow ảnh kỷ yếu nè",
+            note: "Cay Phú lên trễ nên không chụp full được, gần được 1 năm rồi ấy chứ ít gì đâu"
         }
     ];
 
@@ -244,7 +244,7 @@ document.addEventListener("DOMContentLoaded", () => {
     computerBtn.addEventListener("click", () => {
         markDiscovered("computer", computerBtn);
         computerIndex = (computerIndex + 1) % computerQuotes.length;
-        showRpgDialogue("Máy tính cũ", computerQuotes[computerIndex]);
+        showRpgDialogue("Máy tính", computerQuotes[computerIndex]);
     });
 
     // 2. Bé mèo đen
@@ -549,7 +549,7 @@ document.addEventListener("DOMContentLoaded", () => {
         stopFireworksEngine();
         partyScene.classList.add("hidden");
         mainContent.classList.remove("hidden");
-        showRpgDialogue("Cánh cửa trắng", "Bất cứ lúc nào muốn ngắm pháo hoa hay lật xem lại ảnh kỷ niệm, cứ mở cửa nhé!");
+        showRpgDialogue("Cánh cửa trắng", "Bất cứ lúc nào muốn ngắm pháo hoa hay xem lại ảnh kỷ niệm, cứ mở cửa nhé!");
         tryPlayBgMusic();
     });
 
