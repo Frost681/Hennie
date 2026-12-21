@@ -3,17 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Chúc mừng tuổi 18 — Hennie</title>
+    <title>Chúc mừng tuổi 18 — Thiên Kim>:D</title>
+    <link rel="icon" href="image/THTK3.jpg" type="image/jpg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="Hennie.css">
 </head>
 <body>
-    <!-- Nền sao pixel lấp khoảng trống -->
     <canvas id="starfield" class="starfield" aria-hidden="true"></canvas>
 
-    <!-- Màn hình chờ -->
     <div class="loading-screen" id="loadingScreen">
         <div class="loading-spinner">
             <div></div><div></div><div></div>
@@ -23,13 +22,11 @@
         <p class="loading-label">Đang mở cánh cửa tuổi 18...</p>
     </div>
 
-    <!-- Nhạc nền -->
     <audio id="bg-music" loop>
         <source src="music/Ngày Thảnh Thơi (Lyric Video) ｜ R.list ｜ TRONG IM Ở LẶNG.mp3" type="audio/mpeg">
         Trình duyệt này không hỗ trợ phát nhạc á cậu ơi:'3.
     </audio>
 
-    <!-- Thanh điều khiển trên cùng -->
     <header class="top-hud">
         <div class="progress-badge" id="progressBadge">
             <span class="badge-dot"></span>
@@ -42,19 +39,17 @@
         </div>
     </header>
 
-    <!-- Nội dung chính -->
     <main class="content hidden" id="mainContent">
         <div class="title-wrap fade-in">
             <span class="age-tag">✦ CHAPTER 18 ✦</span>
             <h1>Chúc mừng sinh nhật tuổi của cậu nha>:0</h1>
         </div>
 
-        <!-- Khung phòng: muốn căn lại hitbox thì thêm class "debug-hitboxes" vào dòng dưới -->
+
         <div class="room-stage" id="roomStage">
             <div class="room-glow" aria-hidden="true"></div>
             <img src="image/phong.gif" alt="Căn phòng kỷ niệm" class="room-image">
 
-            <!-- 4 vật thể tương tác khóa chặt theo % khung ảnh -->
             <button type="button" class="hotspot doorBtn" id="doorBtn" data-item="door" aria-label="Cánh cửa trắng">
                 <span class="hotspot-hint">Cánh cửa</span>
             </button>
@@ -72,7 +67,6 @@
             </button>
         </div>
 
-        <!-- Hộp thoại phong cách RPG ở bên dưới -->
         <section class="rpg-box" id="rpgBox" aria-live="polite">
             <div class="rpg-header">
                 <span class="rpg-speaker" id="rpgSpeaker">★ Gợi ý ★</span>
@@ -82,7 +76,6 @@
         </section>
     </main>
 
-    <!-- Popup Sổ tay -->
     <div id="popup" class="popup hidden">
         <div class="popup-content" id="popupContent">
             <button type="button" class="close" id="closePopup" aria-label="Đóng sổ tay">×</button>
@@ -105,27 +98,20 @@
         </div>
     </div>
 
-    <!-- Popup Quà sinh nhật tuổi 18 (mở khóa khi khám phá đủ 4/4) -->
     <div id="birthdayModal" class="popup hidden">
         <div class="birthday-card">
             <button type="button" class="close birthday-close" id="closeBirthday" aria-label="Đóng">×</button>
             <div class="birthday-cake">🎂</div>
             <h2>Happy 18th Birthday!</h2>
             <p class="birthday-msg" id="birthdayMsg">
-                Chào mừng cậu chính thức bước sang tuổi 18! Chúc cậu luôn rực rỡ, bình an,
-                giữ mãi nụ cười thật tươi và đi tới đâu cũng gặp những điều dịu dàng nhất nhé.
-                Cảm ơn vì đã xuất hiện và làm những ngày bình thường trở nên đáng nhớ hơn rất nhiều 
+                Wowowow, m bấm hết luôn rồi hả:0 bất ngờ vậy. Vậy thì chắc cũng không còn gì nữa rồi, chúc Kim sinh nhật và đón một năm mới thật vui vẻ và tràn đầy hạnh phúc nhaaaaa
             </p>
             <button type="button" id="replayConfettiBtn" class="confetti-btn">🎉 Bắn pháo giấy thêm lần nữa</button>
         </div>
     </div>
-
-    <!-- Cảnh trời mưa ngoài cánh cửa -->
-    <!-- Cảnh tiệc sinh nhật ngoài cánh cửa (Đèn dây + Polaroid + Bánh kem 18 + Pháo hoa) -->
     <div class="party-scene hidden" id="partyScene">
         <canvas id="fireworksCanvas" class="fireworks-canvas" aria-hidden="true"></canvas>
 
-        <!-- Dây đèn Fairy Lights -->
         <div class="fairy-lights" aria-hidden="true">
             <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
             <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
@@ -143,11 +129,8 @@
                 <h2>Góc kỷ niệm & Điều ước tuổi 18</h2>
                 <p>Chạm vào từng tấm ảnh để lật mặt sau đọc lời nhắn nha</p>
             </div>
-
-            <!-- Dàn ảnh Polaroid (tự động tạo từ mảng dữ liệu trong Hennie.js) -->
             <div class="polaroid-grid" id="polaroidGrid"></div>
 
-            <!-- Bánh kem tuổi 18 thổi nến tương tác -->
             <section class="cake-section">
                 <div class="cake-wrapper" id="cakeWrapper" role="button" tabindex="0" aria-label="Bánh kem tuổi 18">
                     <div class="candles">
@@ -181,7 +164,6 @@
         </div>
     </div>
 
-    <!-- Phóng to ảnh -->
     <div id="imageOverlay" class="image-overlay hidden">
         <button type="button" class="close-overlay" id="closeOverlay" aria-label="Đóng ảnh">×</button>
         <img id="enlargedImage" class="enlarged-image" src="" alt="Ảnh phóng to">

@@ -46,12 +46,21 @@ document.addEventListener("DOMContentLoaded", () => {
     // ===== DỮ LIỆU NỘI DUNG (bạn thoải mái thêm trang sổ tay / câu thoại ở đây) =====
     const notebookPages = [
         {
-            text: "Thế giới rộng lớn vậy mà tớ với cậu vẫn tìm được nhau...",
+            text: "Trong đây sẽ là đoạn tâm sự khá dài nên là hãy chuẩn bị tinh thần đi muahahahahaha hoặc nếu m không muốn đọc thì có thể out ra:P.",
             audio: "music/001 Title.mp3"
             // image: "image/ten-anh.jpg"  <-- bỏ comment nếu muốn thêm ảnh cho trang này
         },
         {
-            text: "Chúc mừng sinh nhật 18 tuổi nhé! Mong hành trình mới của cậu sẽ tràn ngập những ngày thảnh thơi, bình yên và thật nhiều niềm vui nhỏ xíu như thế này."
+            text: "Bất ngờ phết nhờ=)) Không ngờ đã 4 năm rồi đấy hoặc 5 năm nhưng mà cũng khá bất ngờ khi mà mình làm bạn lâu như vậy."
+        },
+        {
+            text: "Thật sự thì lúc đầu t thấy khó làm bạn lắm vì nhiều lí do ấy, chắc m cũng hiểu nên là thật sự có lúc t cảm thấy hơi bị khó xử và định cắt đứt với m rồi..."
+        },
+        {
+            text: "Nhưng mà may là mình vẫn còn làm bạn=)). T vẫn nhớ hồi trước m có nói là muốn làm bạn với t đến năm 18 tuổi hay sao ấy, thật sự thì t cũng không nhớ lắm nên là t cũng cố gắng không tỏ ra quá xa cách với m."
+        },
+        {
+            text: "Thật sự thì việc m quay lại với Nguyên cũng không có gì quá to tát đâu, dù sao đó cũng là lựa chọn của m, câu chuyện của m thì t không có quyền gì xía vào hay nói gì cả nên là m không cần phải lo đâu, m sống hạnh phúc và vui vẻ với lựa chọn của m là được rồi<3."
         }
     ];
 
@@ -69,14 +78,14 @@ document.addEventListener("DOMContentLoaded", () => {
     ];
     const polaroidMemories = [
         {
-            image: "image/kyniem1.jpg",
-            caption: "Khoảnh khắc đáng nhớ ✨",
-            note: "Cảm ơn cậu vì đã luôn mang lại nguồn năng lượng tích cực như thế này!"
+            image: "image/Memories.jpg",
+            caption: "Ăn giải luôn nè",
+            note: "Quá là đỉnh cao đẳng cấp luôn ấy chứ, chúc mừng nha>:D"
         },
         {
-            image: "image/kyniem2.jpg",
-            caption: "Nụ cười tuổi 18 🌸",
-            note: "Mong nụ cười này sẽ luôn ở lại với cậu thật lâu trên chặng đường sắp tới."
+            image: "image/Memories1.jpg",
+            caption: "Let's goo Lớp 8/10 nè",
+            note: "Quả nghỉ hè dài vcl nhể=)))."
         },
         {
             image: "image/kyniem3.jpg",
@@ -344,14 +353,16 @@ document.addEventListener("DOMContentLoaded", () => {
         slot.className = "polaroid-slot";
         slot.style.setProperty("--tilt", tilts[idx % tilts.length]);
 
-        const card = document.createElement("button");
-        card.type = "button";
+        const card = document.createElement("div");
         card.className = "polaroid-card";
+        card.setAttribute("role", "button");
+        card.setAttribute("tabindex", "0");
         card.innerHTML = `
             <div class="polaroid-inner">
                 <div class="polaroid-front">
                     <div class="polaroid-photo-wrap">
                         <img src="${item.image}" alt="${item.caption}">
+                        <button type="button" class="zoom-photo-btn" aria-label="Phóng to ảnh" title="Phóng to ảnh">🔍</button>
                     </div>
                     <div class="polaroid-caption">${item.caption}</div>
                 </div>
@@ -362,14 +373,32 @@ document.addEventListener("DOMContentLoaded", () => {
             </div>
         `;
 
-        // Nếu chưa kịp thêm file ảnh thật, hiện biểu tượng dễ thương thay vì lỗi ảnh
         const imgEl = card.querySelector("img");
+        const zoomBtn = card.querySelector(".zoom-photo-btn");
+
+        // Nếu chưa có file ảnh thật, thay bằng icon và ẩn luôn nút phóng to
         imgEl.addEventListener("error", () => {
             imgEl.parentElement.innerHTML = `<span class="polaroid-fallback">📸</span>`;
         });
 
+        // Bấm nút kính lúp -> mở #imageOverlay mà không làm lật tấm Polaroid
+        zoomBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            enlargedImage.src = item.image;
+            enlargedImage.alt = item.caption;
+            imageOverlay.classList.remove("hidden");
+        });
+
+        // Bấm vào phần còn lại của tấm ảnh -> lật mặt sau đọc lời nhắn
         card.addEventListener("click", () => {
             card.classList.toggle("flipped");
+        });
+
+        card.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                card.classList.toggle("flipped");
+            }
         });
 
         slot.appendChild(card);
