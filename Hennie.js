@@ -51,7 +51,8 @@ document.addEventListener("DOMContentLoaded", () => {
             // image: "image/ten-anh.jpg"  <-- bỏ comment nếu muốn thêm ảnh cho trang này
         },
         {
-            text: "Bất ngờ phết nhờ=)) Không ngờ đã 4 năm rồi đấy hoặc 5 năm nhưng mà cũng khá bất ngờ khi mà mình làm bạn lâu như vậy."
+            text: "Bất ngờ phết nhờ=)) Không ngờ đã 4 năm rồi đấy hoặc 5 năm nhưng mà cũng khá bất ngờ khi mà mình làm bạn lâu như vậy.",
+            audio: "music/OMORI OST-010.mp3"
         },
         {
             text: "Thật sự lúc đầu sau khi chia tay thì t thấy khó làm bạn với m lắm vì nhiều lí do ấy, chắc m cũng hiểu nên là thật sự có lúc t cảm thấy hơi bị khó xử và định cắt đứt với m rồi..."
@@ -61,14 +62,17 @@ document.addEventListener("DOMContentLoaded", () => {
         },
         {
             text: "Và yes sir, mình đã làm được=)) t đã làm bạn với m đến năm 18 tuổi rồi và có thể lâu hơn nữa, t mong là lâu hơn nữa:v. Dù sao thì đến đây là kết thúc cho những gì mà t muốn nói rồi, sau đây là món quà của t dành tặng cho m"
+        },
+        {
+            audio: "music/18sai.mp3"
         }
     ];
 
     const computerQuotes = [
-        "Nếu tớ có thể trở thành ngôi sao thì tớ có thể dõi theo cậu từ trên trời cao...",
-        "Nếu có lỗi xảy ra mong cậu hãy bỏ qua :')",
-        "Tớ mong cậu có thể sống thật hạnh phúc ở tuổi 18 này...",
-        "Wow wow, vậy là 18 tuổi rồi ha:P"
+        "Nếu có lỗi xảy ra mong hãy bỏ qua :')",
+        "Mong m có thể sống thật hạnh phúc ở tuổi 18 này...",
+        "Wow wow, vậy là 18 tuổi rồi ha:P",
+        "Cũng gần năm mới rồi nên là chúc m năm mới vui vẻ<3"
     ];
 
     const catQuotes = [
@@ -84,12 +88,12 @@ document.addEventListener("DOMContentLoaded", () => {
         },
         {
             image: "image/Memories1.jpg",
-            caption: "Let's goo Lớp 8/10 nè",
+            caption: "Let's goo 8/10 nè",
             note: "Quả nghỉ hè huyền thoại vcl nhể=)))."
         },
         {
             image: "image/20-11.jpg",
-            caption: "20-11 cùng Lớp 9/10 brume brume ",
+            caption: "20-11 cùng 9/10 br br ",
             note: "Ngày Nhà Giáo Việt Nam nè:0 "
         },
         {
