@@ -43,12 +43,11 @@ document.addEventListener("DOMContentLoaded", () => {
     const wishStatus = document.getElementById("wishStatus");
     const backBtn = document.getElementById("backBtn");
 
-    // ===== DỮ LIỆU NỘI DUNG (bạn thoải mái thêm trang sổ tay / câu thoại ở đây) =====
     const notebookPages = [
         {
             text: "Trong đây sẽ là đoạn tâm sự khá dài nên là hãy chuẩn bị tinh thần đi muahahahahaha hoặc nếu m không muốn đọc thì có thể out ra:P.",
             audio: "music/001 Title.mp3"
-            // image: "image/ten-anh.jpg"  <-- bỏ comment nếu muốn thêm ảnh cho trang này
+            
         },
         {
             text: "Bất ngờ phết nhờ=)) Không ngờ đã 4 năm rồi đấy hoặc 5 năm nhưng mà cũng khá bất ngờ khi mà mình làm bạn lâu như vậy.",
@@ -56,11 +55,10 @@ document.addEventListener("DOMContentLoaded", () => {
         },
         {
             text: "Thật sự lúc đầu sau khi chia tay thì t thấy khó làm bạn với m lắm vì nhiều lí do ấy, chắc m cũng hiểu nên là thật sự có lúc t cảm thấy hơi bị khó xử và định cắt đứt với m rồi...",
-            audio:"music/Datto Music.mp3"
+            audio: "music/Datto Music2.mp3"
         },
         {
-            text: "Nhưng mà may là mình vẫn còn làm bạn=)). T vẫn nhớ hồi trước m có nói là muốn làm bạn với t đến năm 18 tuổi hay sao ấy, thật sự thì t cũng không nhớ lắm nên là t cũng cố gắng không tỏ ra quá xa cách với m.",
-            audio: "music/Datto Music2.mp3"
+            text: "Nhưng mà may là mình vẫn còn làm bạn=)). T vẫn nhớ hồi trước m có nói là muốn làm bạn với t đến năm 18 tuổi hay sao ấy, thật sự thì t cũng không nhớ lắm.",
         },
         {
             text: "Và yes sir, mình đã làm được=)) t đã làm bạn với m đến năm 18 tuổi rồi và có thể lâu hơn nữa, t mong là lâu hơn nữa:v. Dù sao thì đến đây là kết thúc cho những gì mà t muốn nói rồi, sau đây là món quà của t dành tặng cho m, dở quá thì cho t xin lỗi nha tại t không có năng khiếu trong cái này:') ngồi chỉnh tới chỉnh lui vẫn nghe như c:("
