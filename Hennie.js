@@ -55,13 +55,15 @@ document.addEventListener("DOMContentLoaded", () => {
             audio: "music/OMORI OST-010.mp3"
         },
         {
-            text: "Thật sự lúc đầu sau khi chia tay thì t thấy khó làm bạn với m lắm vì nhiều lí do ấy, chắc m cũng hiểu nên là thật sự có lúc t cảm thấy hơi bị khó xử và định cắt đứt với m rồi..."
+            text: "Thật sự lúc đầu sau khi chia tay thì t thấy khó làm bạn với m lắm vì nhiều lí do ấy, chắc m cũng hiểu nên là thật sự có lúc t cảm thấy hơi bị khó xử và định cắt đứt với m rồi...",
+            audio:"music/Datto Music.mp3"
         },
         {
-            text: "Nhưng mà may là mình vẫn còn làm bạn=)). T vẫn nhớ hồi trước m có nói là muốn làm bạn với t đến năm 18 tuổi hay sao ấy, thật sự thì t cũng không nhớ lắm nên là t cũng cố gắng không tỏ ra quá xa cách với m."
+            text: "Nhưng mà may là mình vẫn còn làm bạn=)). T vẫn nhớ hồi trước m có nói là muốn làm bạn với t đến năm 18 tuổi hay sao ấy, thật sự thì t cũng không nhớ lắm nên là t cũng cố gắng không tỏ ra quá xa cách với m.",
+            audio: "music/Datto Music2.mp3"
         },
         {
-            text: "Và yes sir, mình đã làm được=)) t đã làm bạn với m đến năm 18 tuổi rồi và có thể lâu hơn nữa, t mong là lâu hơn nữa:v. Dù sao thì đến đây là kết thúc cho những gì mà t muốn nói rồi, sau đây là món quà của t dành tặng cho m"
+            text: "Và yes sir, mình đã làm được=)) t đã làm bạn với m đến năm 18 tuổi rồi và có thể lâu hơn nữa, t mong là lâu hơn nữa:v. Dù sao thì đến đây là kết thúc cho những gì mà t muốn nói rồi, sau đây là món quà của t dành tặng cho m, dở quá thì cho t xin lỗi nha tại t không có năng khiếu trong cái này:') ngồi chỉnh tới chỉnh lui vẫn nghe như c:("
         },
         {
             audio: "music/18sai.mp3"
